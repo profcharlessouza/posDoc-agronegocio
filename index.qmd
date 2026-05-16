@@ -39,6 +39,7 @@ O projeto vincula-se ao projeto temático em andamento na USP sobre o Brasil com
 ```{r}
 #| label: progress-overview
 #| echo: false
+#| results: asis
 
 # Edite este vetor conforme as tarefas forem concluídas
 progresso <- data.frame(
@@ -77,6 +78,7 @@ cat('</div>\n')
 ```{r}
 #| label: ultimas-atualizacoes
 #| echo: false
+#| results: asis
 
 # Adicione entradas aqui ao longo do projeto
 updates <- data.frame(
