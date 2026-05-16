@@ -1,0 +1,76 @@
+---
+title: "Publicações"
+subtitle: "Artigos em preparo, submetidos e publicados"
+---
+
+```{r}
+#| label: setup
+#| echo: false
+library(knitr)
+library(kableExtra)
+```
+
+## Artigos do pós-doutorado
+
+```{r}
+#| label: artigos
+#| echo: false
+
+artigos <- data.frame(
+  Código = c("A1", "A2", "A3"),
+  Título = c(
+    "Mapping agribusiness political networks in Brazil: a multiplex network approach (1999–2022)",
+    "Coalition structure and legislative behavior: the rural caucus in Brazil's critical junctures",
+    "Network position and environmental policy outcomes: evidence from the Brazilian Forest Code reform"
+  ),
+  Periódicos_alvo = c(
+    "Political Analysis · Social Networks",
+    "Latin American Politics and Society · Journal of Latin American Studies",
+    "Global Environmental Politics · World Development"
+  ),
+  Previsão = c("Mês 20", "Mês 23", "Mês 25"),
+  Status = c("Em preparo", "Em preparo", "Em preparo")
+  # Status possíveis: "Em preparo" | "Rascunho" | "Submetido" | "Em revisão" | "Aceito" | "Publicado"
+)
+
+artigos |>
+  kable(col.names = c("Cód.", "Título", "Periódicos-alvo", "Submissão", "Status"),
+        align = c("c","l","l","c","c")) |>
+  kable_styling(bootstrap_options = c("hover","condensed"),
+                full_width = TRUE, font_size = 13) |>
+  column_spec(2, width = "35%") |>
+  column_spec(5, bold = TRUE,
+    color = dplyr::case_when(
+      artigos$Status == "Publicado"  ~ "#3B6D11",
+      artigos$Status == "Aceito"     ~ "#0F6E56",
+      artigos$Status == "Em revisão" ~ "#185FA5",
+      artigos$Status == "Submetido"  ~ "#BA7517",
+      TRUE                          ~ "#888780"
+    )
+  )
+```
+
+## Base de dados aberta
+
+| Item | Descrição | Prazo | Status |
+|------|-----------|-------|--------|
+| Repositório OSF/Zenodo | Redes multiplex do agronegócio 1999–2022, licença CC-BY | Mês 24 | Pendente |
+| Codebook | Documentação completa das variáveis e decisões de codificação | Mês 24 | Pendente |
+
+## Apresentações em congressos
+
+| Evento | Local | Data | Status |
+|--------|-------|------|--------|
+| ANPOCS 2026 | Brasil | Out/2026 | Pendente |
+| IPSA World Congress 2027 | — | 2027 | Pendente |
+| LASA Annual Congress 2027 | — | 2027 | Pendente |
+
+## Relatório técnico FAPESP
+
+Relatório técnico integrando os resultados das redes à análise do projeto-base FAPESP 2019/15841-7. Prazo: mês 28 (fev/2029).
+
+---
+
+## Publicações anteriores (seleção relevante)
+
+*Adicione aqui publicações anteriores do candidato relacionadas ao tema.*

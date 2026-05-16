@@ -1,0 +1,22 @@
+---
+title: "Início do projeto — submissão FAPESP e elaboração do Canvas"
+date: 2026-05-16
+categories: [Fase A, Submissão, Planejamento]
+description: "Pré-projeto submetido à FAPESP. Canvas de pesquisa elaborado com todas as fases, hipóteses e cronograma operacional."
+---
+
+## Atividades realizadas
+
+- Pré-projeto de pós-doutorado elaborado e submetido à FAPESP (proc. 2019/15841-7).
+- Canvas de pesquisa estruturado, integrando as quatro fases do projeto (A–D), 85 tarefas verificáveis, hipóteses H1–H5 e cronograma por trimestre.
+- Alinhamento inicial com a supervisora Prof.ª Dr.ª Lourdes Sola sobre o papel desta pesquisa no projeto temático.
+
+## Decisões metodológicas
+
+Nenhuma ainda — protocolo a ser elaborado na Fase A (T1).
+
+## Próximos passos
+
+- Configurar ambiente R com os pacotes necessários (`multinet`, `muxViz`, `btergm`, `sna`, `wnominate`, `electionsBR`, `congressbr`, `sidrar`).
+- Elaborar e pré-registrar protocolo metodológico no OSF.
+- Iniciar revisão bibliográfica sistemática.

@@ -1,0 +1,31 @@
+---
+title: "Diário de pesquisa"
+subtitle: "Registro semanal do andamento — atualizado continuamente"
+listing:
+  contents: entradas
+  sort: "date desc"
+  type: default
+  categories: true
+  sort-ui: false
+  filter-ui: false
+  fields: [date, title, categories, description]
+---
+
+O diário de pesquisa registra o progresso semanal do projeto: decisões metodológicas, problemas encontrados, soluções adotadas e achados preliminares. Cada entrada é um arquivo `.qmd` na pasta `progresso/entradas/`.
+
+## Como adicionar uma entrada
+
+1. Crie um novo arquivo em `progresso/entradas/` com o nome `YYYY-MM-DD-titulo.qmd`
+2. Use o template abaixo
+3. Faça commit e push — o site atualiza automaticamente via GitHub Actions
+
+```yaml
+---
+title: "Título da entrada"
+date: 2026-05-20
+categories: [Fase B, Dados, TSE]
+description: "Resumo de uma linha para aparecer na listagem."
+---
+
+Texto da entrada aqui.
+```

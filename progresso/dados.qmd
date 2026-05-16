@@ -1,0 +1,112 @@
+---
+title: "Dados & redes"
+subtitle: "Infraestrutura de dados e visualizações das redes multiplex"
+---
+
+```{r}
+#| label: setup
+#| echo: false
+library(dplyr)
+library(ggplot2)
+library(knitr)
+library(kableExtra)
+```
+
+## Status das bases de dados
+
+```{r}
+#| label: status-bases
+#| echo: false
+
+bases <- data.frame(
+  Base = c("TSE — Financiamento eleitoral",
+           "Câmara dos Deputados — Votações",
+           "Senado Federal — Votações",
+           "IBGE PAM — Produção agrícola",
+           "IBGE PPM — Produção pecuária",
+           "COMEXSTAT/MDIC — Exportações",
+           "AGROSTAT/MAPA — Agronegócio"),
+  Período = c("1998–2022","52ª–57ª leg.","52ª–57ª leg.",
+              "1999–2022","1999–2022","1999–2022","1999–2022"),
+  Pacote_Acesso = c("electionsBR","congressbr + API REST",
+                    "API REST","sidrar","sidrar",
+                    "API MDIC","Download MAPA"),
+  Status = c(rep("Pendente", 7))
+  # Opções: "Pendente" | "Coletando" | "Coletada" | "Limpa" | "Integrada"
+)
+
+bases |>
+  kable(col.names = c("Base", "Período", "Acesso", "Status"),
+        align = c("l","c","l","c")) |>
+  kable_styling(bootstrap_options = c("striped","hover","condensed"),
+                full_width = TRUE, font_size = 13) |>
+  column_spec(4, bold = TRUE,
+    color = dplyr::case_when(
+      bases$Status == "Integrada"  ~ "#3B6D11",
+      bases$Status == "Limpa"      ~ "#0F6E56",
+      bases$Status == "Coletada"   ~ "#185FA5",
+      bases$Status == "Coletando"  ~ "#BA7517",
+      TRUE                        ~ "#888780"
+    )
+  )
+```
+
+## Estrutura da rede multiplex
+
+A rede multiplex integra três camadas de dados públicos:
+
+| Camada | Tipo de rede | Nós (lado A) | Nós (lado B) | Arestas |
+|--------|-------------|--------------|--------------|---------|
+| 1 · Financiamento | Bipartida | Parlamentares FPA | Empresas/cooperativas agro | Valor doado (TSE) |
+| 2 · Co-votação | Unipartida | Parlamentares FPA | — | Similaridade Rice (wnominate) |
+| 3 · Territorial | Bipartida | Parlamentares | Commodities/municípios | VBP municipal (PAM) |
+
+## Visualizações das redes
+
+::: {.callout-warning}
+Esta seção será preenchida a partir do **Mês 12** (Fase B, T4), quando as redes multiplex estiverem construídas e versionadas no GitHub.
+:::
+
+```{r}
+#| label: placeholder-rede
+#| echo: false
+#| eval: false
+# Exemplo de como será o código quando as redes estiverem prontas:
+#
+# library(igraph)
+# library(ggraph)
+#
+# # Carregar rede (exportada do R como objeto igraph)
+# g <- readRDS("data/rede_camada1_2002.rds")
+#
+# ggraph(g, layout = "fr") +
+#   geom_edge_link(aes(alpha = weight), color = "#185FA5") +
+#   geom_node_point(aes(size = betweenness, color = comunidade)) +
+#   theme_void() +
+#   labs(title = "Rede de financiamento eleitoral — eleições 2002",
+#        subtitle = "Nós = parlamentares FPA | Cor = subcomunidade | Tamanho = betweenness")
+```
+
+## Métricas agregadas por período
+
+::: {.callout-warning}
+Esta seção será preenchida a partir do **Mês 15** (Fase C, T5).
+:::
+
+## Como replicar
+
+Todo o código de coleta, limpeza e construção das redes está disponível em `R/` e documentado com `{targets}`. Para replicar:
+
+```r
+# Instalar pacotes necessários
+install.packages(c(
+  "electionsBR", "congressbr", "sidrar",
+  "igraph", "multinet", "btergm", "sna", "wnominate",
+  "ggraph", "tidyverse", "targets"
+))
+
+# Rodar pipeline completo
+targets::tar_make()
+```
+
+O pipeline está definido em `_targets.R` na raiz do projeto.

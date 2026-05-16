@@ -1,0 +1,79 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Redes Políticas do Agronegócio"
+  description: "Pós-Doutorado FAPESP | IEA-USP | Charles Araujo de Souza"
+  favicon: assets/img/favicon.ico
+  repo-url: https://github.com/SEU_USUARIO/posDoc-agronegocio
+  repo-actions: [edit, issue]
+
+  navbar:
+    left:
+      - text: "Início"
+        href: index.qmd
+      - text: "Projeto"
+        menu:
+          - text: "Resumo"
+            href: projeto/resumo.qmd
+          - text: "Hipóteses"
+            href: projeto/hipoteses.qmd
+          - text: "Metodologia"
+            href: projeto/metodologia.qmd
+      - text: "Progresso"
+        menu:
+          - text: "Cronograma"
+            href: progresso/cronograma.qmd
+          - text: "Diário de pesquisa"
+            href: progresso/diario.qmd
+          - text: "Dados & redes"
+            href: progresso/dados.qmd
+      - text: "Publicações"
+        href: publicacoes/index.qmd
+      - text: "Grupo"
+        href: grupo.qmd
+    right:
+      - icon: github
+        href: https://github.com/SEU_USUARIO/posDoc-agronegocio
+        aria-label: GitHub
+
+  sidebar: false
+
+  page-footer:
+    left: |
+      Pós-Doutorado FAPESP (proc. 2019/15841-7) · IEA-USP · 2026–2028
+    right: |
+      Supervisora: [Prof.ª Dr.ª Lourdes Sola](https://iea.usp.br)
+
+  google-analytics: ""  # cole seu GA4 ID aqui se quiser métricas
+
+format:
+  html:
+    theme:
+      light: [flatly, assets/custom.scss]
+      dark: [darkly, assets/custom.scss]
+    toc: true
+    toc-depth: 3
+    toc-title: "Nesta página"
+    number-sections: false
+    smooth-scroll: true
+    code-fold: true
+    code-summary: "Ver código"
+    highlight-style: github
+    fig-width: 8
+    fig-height: 5
+    fig-dpi: 150
+    citations-hover: true
+    footnotes-hover: true
+    lang: pt-BR
+
+bibliography: references.bib
+csl: assets/abnt.csl
+
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+  cache: true

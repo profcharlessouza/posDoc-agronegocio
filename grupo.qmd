@@ -1,0 +1,46 @@
+---
+title: "Grupo de pesquisa"
+subtitle: "Projeto temático FAPESP 2019/15841-7 — IEA-USP"
+toc: false
+---
+
+## Pesquisador responsável pelo pós-doutorado
+
+**Charles Araujo de Souza**  
+Doutor em Ciências e Tecnologias Espaciais — ITA (2024)  
+Mestre em Economia — UNESP (2017)  
+Bacharel em Ciências Econômicas — USP (2014)  
+📧 *[adicione seu e-mail]*  
+🐙 [GitHub](https://github.com/profcharlessouza/posDoc-agronegocio) · [Lattes](http://lattes.cnpq.br/SEU_ID)
+
+---
+
+## Equipe do projeto-base (proc. 2019/15841-7)
+
+| Pesquisador(a) | Instituição | Papel |
+|----------------|-------------|-------|
+| **Prof.ª Dr.ª Lourdes Sola** | IEA-USP / DCP-USP | Coordenadora & supervisora |
+| Prof.ª Dr.ª Janina Onuki | IRI-USP | Pesquisadora associada |
+| Prof. Dr. Eduardo Viola | IRel-UnB | Pesquisador principal |
+| Prof.ª Dr.ª Cristiane Lucena | IRI-USP | Professora associada |
+| Prof. Dr. Vinicius Rodrigues Vieira | IRI-USP | Professor visitante |
+| Sergio Vale | MB Associados | Economista-chefe |
+| Moisés Marques | Fund. Sociologia Política | Pesquisador |
+
+## Conselho Internacional (RC-51 IPSA)
+
+| Pesquisador(a) | Instituição |
+|----------------|-------------|
+| Laurence Whitehead | Oxford University (chair RC-IPSA) |
+| Leslie Elliott Armijo | Simon Fraser University, Vancouver |
+| Kathryn Hochstetler | London School of Economics |
+| Matthew Taylor | American University, Washington DC |
+
+---
+
+## Como acompanhar o projeto
+
+- **Este site** é atualizado continuamente com o progresso do pós-doutorado
+- O **diário de pesquisa** ([ver aqui](progresso/diario.qmd)) registra decisões metodológicas semanais
+- O **código e os dados** estarão disponíveis no [GitHub](https://github.com/SEU_USUARIO/posDoc-agronegocio) (dados: a partir do mês 12; base aberta: mês 24)
+- Para dúvidas ou colaborações, entre em contato por e-mail

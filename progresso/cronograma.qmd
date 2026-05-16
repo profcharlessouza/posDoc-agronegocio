@@ -1,0 +1,156 @@
+---
+title: "Cronograma operacional"
+subtitle: "10 trimestres · maio 2026 – outubro 2028"
+---
+
+```{r}
+#| label: setup
+#| echo: false
+
+library(dplyr)
+library(ggplot2)
+library(knitr)
+library(kableExtra)
+```
+
+## Diagrama de Gantt
+
+```{r}
+#| label: gantt
+#| fig-width: 10
+#| fig-height: 7
+#| echo: false
+
+atividades <- data.frame(
+  atividade = c(
+    "1. Revisão bibliográfica e protocolo",
+    "2. Coleta TSE, Câmara, IBGE",
+    "3. Limpeza e integração das bases",
+    "4. Construção das redes multiplex",
+    "5. Análise estrutural: métricas e comunidades",
+    "6. Testes QAP de mudança estrutural",
+    "7. Estimação dos modelos TERGM",
+    "8. Análise de casos críticos",
+    "9. Redação artigo A1 (redes multiplex)",
+    "10. Redação artigo A2 (coalizões)",
+    "11. Redação artigo A3 (política ambiental)",
+    "12. Publicação base de dados (OSF/Zenodo)",
+    "13. Revisão/resubmissão A1 e A2",
+    "14. Congressos internacionais",
+    "15. Relatório FAPESP e conclusão"
+  ),
+  inicio = c(1, 1, 4, 7, 10, 13, 16, 13, 13, 16, 19, 22, 25, 16, 28),
+  fim    = c(6, 9, 12, 12, 18, 18, 21, 24, 21, 24, 25, 24, 30, 30, 30),
+  fase   = c(
+    "A", "B", "B", "B",
+    "C", "C", "C", "C",
+    "D", "D", "D", "D", "D", "D", "D"
+  )
+)
+
+cores_fase <- c(
+  "A" = "#185FA5",
+  "B" = "#0F6E56",
+  "C" = "#854F0B",
+  "D" = "#3B6D11"
+)
+
+atividades$atividade <- factor(atividades$atividade,
+                               levels = rev(atividades$atividade))
+
+ggplot(atividades, aes(xmin = inicio, xmax = fim + 1,
+                       ymin = as.numeric(atividade) - 0.4,
+                       ymax = as.numeric(atividade) + 0.4,
+                       fill = fase)) +
+  geom_rect(alpha = 0.85, color = "white", linewidth = 0.3) +
+  scale_fill_manual(values = cores_fase,
+                    labels = c("A · Submissão", "B · Dados",
+                               "C · Análise", "D · Publicação"),
+                    name = "Fase") +
+  scale_x_continuous(
+    breaks = seq(1, 31, by = 3),
+    labels = paste0("M", seq(1, 31, by = 3)),
+    limits = c(0.5, 31),
+    expand = c(0, 0)
+  ) +
+  scale_y_continuous(
+    breaks = seq_along(levels(atividades$atividade)),
+    labels = levels(atividades$atividade)
+  ) +
+  geom_vline(xintercept = 1, color = "#E24B4A", linewidth = 0.8,
+             linetype = "dashed", alpha = 0.7) +
+  annotate("text", x = 1.3, y = 15.5, label = "Início",
+           color = "#E24B4A", size = 3, hjust = 0) +
+  labs(x = "Mês do projeto", y = NULL,
+       title = "Cronograma — Pós-Doutorado FAPESP (30 meses)",
+       caption = "M1 = maio 2026 · M30 = outubro 2028") +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor   = element_blank(),
+    panel.grid.major.x = element_line(color = "#eee", linewidth = 0.4),
+    legend.position    = "bottom",
+    plot.title         = element_text(face = "bold", size = 13),
+    plot.caption       = element_text(color = "#888", size = 10),
+    axis.text.y        = element_text(size = 10)
+  )
+```
+
+## Status por trimestre
+
+```{r}
+#| label: status-trimestres
+#| echo: false
+
+trimestres <- data.frame(
+  Trimestre = paste0("T", 1:10),
+  Período = c("M1–3","M4–6","M7–9","M10–12","M13–15",
+               "M16–18","M19–21","M22–24","M25–27","M28–30"),
+  Fase = c("A","B","B","B","C","C","C","C|D","D","D"),
+  Foco = c(
+    "Submissão FAPESP · Protocolo OSF · Revisão bibliográfica",
+    "Coleta TSE · Câmara/Senado · IBGE PAM",
+    "Coleta COMEXSTAT · Limpeza e integração · Início redes",
+    "Redes multiplex · Visualizações · GitHub",
+    "Métricas de centralidade · Comunidades (H1, H2)",
+    "QAP (H3) · Rascunho A1 · ANPOCS 2026",
+    "TERGM (H5) · Process-tracing CF 2012 · Submissão A1",
+    "Cases críticos · Dataset OSF · Rascunho A2/A3",
+    "Submissão A3 · Revisão A1/A2 · IPSA/LASA 2027",
+    "Relatório FAPESP · Colaboração internacional · Encerramento"
+  ),
+  Status = c(
+    "Em andamento", rep("Pendente", 9)
+    # Opções: "Concluído" | "Em andamento" | "Pendente"
+  )
+)
+
+trimestres |>
+  kable(col.names = c("Trimestre","Período","Fase","Foco principal","Status"),
+        align = c("c","c","c","l","c")) |>
+  kable_styling(bootstrap_options = c("striped","hover","condensed"),
+                full_width = TRUE, font_size = 13) |>
+  column_spec(5, bold = TRUE,
+    color = dplyr::case_when(
+      trimestres$Status == "Concluído"    ~ "#3B6D11",
+      trimestres$Status == "Em andamento" ~ "#185FA5",
+      TRUE                               ~ "#888780"
+    )
+  ) |>
+  row_spec(which(trimestres$Status == "Em andamento"),
+           background = "#EBF3FD")
+```
+
+## Entregas principais
+
+| Entrega | Prazo (mês) | Status |
+|---------|-------------|--------|
+| Protocolo pré-registrado no OSF | M2 | Pendente |
+| Redes multiplex construídas e versionadas | M12 | Pendente |
+| Artigo A1 submetido | M20 | Pendente |
+| Base de dados publicada (OSF/Zenodo CC-BY) | M24 | Pendente |
+| Artigo A2 submetido | M23 | Pendente |
+| Artigo A3 submetido | M25 | Pendente |
+| Apresentação ANPOCS 2026 | M18 | Pendente |
+| Apresentação IPSA/LASA 2027 | M27 | Pendente |
+| Relatório técnico FAPESP | M28 | Pendente |

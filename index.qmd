@@ -1,0 +1,113 @@
+---
+title: ""
+toc: false
+---
+
+```{=html}
+<div class="hero-section">
+  <div class="hero-title">
+    Redes Políticas do Agronegócio Brasileiro<br>
+    e Formação de Coalizões Sociopolíticas<br>
+    em Conjunturas Críticas (1999–2022)
+  </div>
+  <div class="hero-meta">
+    <strong>Charles Araujo de Souza</strong> &nbsp;·&nbsp;
+    Pós-Doutorado FAPESP &nbsp;·&nbsp;
+    IEA-USP &nbsp;·&nbsp;
+    Supervisora: Prof.ª Dr.ª Lourdes Sola &nbsp;·&nbsp;
+    30 meses · 2026–2028
+  </div>
+  <div>
+    <span class="badge-fase-a">Fase A · Submissão</span>&nbsp;
+    <span class="badge-fase-b">Fase B · Dados</span>&nbsp;
+    <span class="badge-fase-c">Fase C · Análise</span>&nbsp;
+    <span class="badge-fase-d">Fase D · Publicação</span>
+  </div>
+</div>
+```
+
+## Sobre o projeto
+
+Este pós-doutorado propõe mapear e analisar a estrutura das **redes políticas do agronegócio brasileiro** entre 1999 e 2022, investigando como diferentes segmentos do setor se articulam com parlamentares e com o processo decisório em conjunturas críticas selecionadas.
+
+O argumento central é que a influência do setor sobre políticas públicas — comerciais, ambientais e institucionais — depende menos de sua relevância econômica agregada do que da **configuração estrutural de suas redes de articulação política**. Para testá-lo, serão construídas redes *multiplex* integrando três camadas de dados públicos: financiamento eleitoral (TSE), votações nominais (Câmara/Senado) e bases produtivas territoriais (IBGE/PAM).
+
+O projeto vincula-se ao projeto temático em andamento na USP sobre o Brasil como Democracia de Mercado Emergente ([proc. FAPESP 2019/15841-7](https://bv.fapesp.br/pt/auxilios/102803/)).
+
+## Progresso atual
+
+```{r}
+#| label: progress-overview
+#| echo: false
+
+# Edite este vetor conforme as tarefas forem concluídas
+progresso <- data.frame(
+  fase = c("A · Submissão & Início", "B · Dados & Redes",
+           "C · Análise & Casos", "D · Publicação & Conclusão"),
+  total = c(19, 22, 22, 22),
+  concluidas = c(0, 0, 0, 0),   # <-- atualize aqui
+  cor = c("#185FA5", "#0F6E56", "#854F0B", "#3B6D11")
+)
+
+progresso$pct <- round(progresso$concluidas / progresso$total * 100)
+
+# Barra de progresso em HTML puro (sem dependências extras)
+cat('<div style="display:grid;gap:0.75rem;margin:1rem 0;">\n')
+for (i in seq_len(nrow(progresso))) {
+  cat(sprintf(
+    '<div>
+      <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:4px;">
+        <span style="font-weight:600;">%s</span>
+        <span style="color:#666;">%d/%d tarefas (%d%%)</span>
+      </div>
+      <div style="height:8px;background:#eee;border-radius:4px;overflow:hidden;">
+        <div style="width:%d%%;height:100%%;background:%s;border-radius:4px;transition:width 0.4s;"></div>
+      </div>
+    </div>\n',
+    progresso$fase[i],
+    progresso$concluidas[i], progresso$total[i], progresso$pct[i],
+    progresso$pct[i], progresso$cor[i]
+  ))
+}
+cat('</div>\n')
+```
+
+## Últimas atualizações
+
+```{r}
+#| label: ultimas-atualizacoes
+#| echo: false
+
+# Adicione entradas aqui ao longo do projeto
+updates <- data.frame(
+  data = as.Date(c("2026-05-16")),
+  fase = c("A"),
+  descricao = c("Pré-projeto submetido à FAPESP. Canvas de pesquisa elaborado.")
+)
+
+for (i in seq_len(nrow(updates))) {
+  cat(sprintf(
+    '<div class="timeline-item %s" style="margin-bottom:1rem;padding-left:1rem;border-left:3px solid #ddd;">
+      <div style="font-size:0.8rem;color:#888;">%s · Fase %s</div>
+      <div>%s</div>
+    </div>\n',
+    ifelse(i == 1, "em-andamento", "concluido"),
+    format(updates$data[i], "%d/%m/%Y"),
+    updates$fase[i],
+    updates$descricao[i]
+  ))
+}
+```
+
+## Estrutura do site
+
+| Seção | Conteúdo |
+|-------|----------|
+| [Projeto → Resumo](projeto/resumo.qmd) | Problema de pesquisa, argumento central e vínculo com o projeto-base |
+| [Projeto → Hipóteses](projeto/hipoteses.qmd) | H1–H5 com status de teste atualizado |
+| [Projeto → Metodologia](projeto/metodologia.qmd) | Redes multiplex, QAP, TERGM, bases de dados |
+| [Progresso → Cronograma](progresso/cronograma.qmd) | 10 trimestres com status de atividades |
+| [Progresso → Diário](progresso/diario.qmd) | Registro semanal do andamento |
+| [Progresso → Dados & redes](progresso/dados.qmd) | Visualizações das redes construídas |
+| [Publicações](publicacoes/index.qmd) | Artigos em preparo, submetidos e publicados |
+| [Grupo](grupo.qmd) | Membros do projeto temático e colaboradores |

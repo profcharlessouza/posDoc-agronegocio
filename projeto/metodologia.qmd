@@ -1,0 +1,88 @@
+---
+title: "Metodologia"
+subtitle: "Redes multiplex, QAP, TERGM e bases de dados"
+---
+
+## Desenho geral
+
+O projeto adota **desenho misto e sequencial** em quatro etapas ajustadas para 30 meses:
+
+1. **Meses 1–8** — Coleta, tratamento e construção das redes
+2. **Meses 7–18** — Análise estrutural estática e comparação entre períodos
+3. **Meses 16–24** — Integração com análise de casos críticos
+4. **Meses 25–30** — Consolidação dos artigos, divulgação e relatório final
+
+## Estrutura da rede multiplex
+
+As três camadas são integradas via pacotes `multinet` e `muxViz` no R:
+
+### Camada 1 — Financiamento eleitoral (TSE)
+
+- **Nós (parlamentares):** deputados federais e senadores signatários da FPA, 52ª–57ª legislaturas
+- **Nós (econômicos):** empresas doadoras (CNAE divisões 01–03 e grupos 10–12), cooperativas e associações setoriais
+- **Arestas:** valor de financiamento por ciclo eleitoral
+- **Pós-2015:** doações de pessoas físicas vinculadas a associações; declarações de bens fundiários; participação em audiências públicas
+
+### Camada 2 — Co-votação parlamentar
+
+- Rede de similaridade de votação entre parlamentares da FPA
+- Métrica: **índice de Rice adaptado** via pacote `wnominate`
+- Votações incluídas: Código Florestal (PL 1.876/1999; PLC 30/2011), Lei de Agrotóxicos (PL 6.299/2002), Licenciamento Ambiental (PL 2.159/2021), votações Mercosul-UE
+
+### Camada 3 — Vínculo territorial-produtivo (IBGE PAM)
+
+- Rede bipartida conectando parlamentares a commodities via território
+- Aresta parlamentar–município: domicílio eleitoral (TSE)
+- Aresta município–commodity: participação da commodity no VBP municipal acima do percentil 75 nacional
+
+## Métricas analíticas
+
+| Métrica | Pacote R | Hipótese testada |
+|---------|----------|-----------------|
+| Centralidade de grau (*degree*) | `igraph` | — |
+| Centralidade de intermediação (*betweenness*) | `igraph` | H2 |
+| *Eigenvector* e PageRank | `igraph` | — |
+| Detecção de comunidades (Louvain/Leiden) | `igraph` | H1 |
+| *k-core decomposition* | `igraph` | — |
+| Correlação de atividade entre camadas | `multinet` | — |
+| QAP — mudança estrutural | `sna` | H3 |
+| Base territorial + co-votação | `igraph` + `wnominate` | H4 |
+| TERGM | `btergm` | H5 |
+
+## Modelos TERGM
+
+Temporal Exponential Random Graph Models estimados via `btergm` [@leifeld_etal_2018]. Objetivo: separar efeitos de **atributo** (homofilia por commodity) dos **efeitos estruturais** de rede (fechamento triádico). Intervalos de confiança por bootstrap paramétrico com 1.000 iterações.
+
+```r
+# Exemplo esquemático da especificação
+library(btergm)
+
+modelo <- btergm(
+  redes_por_periodo ~
+    edges +                          # intercepto
+    nodematch("commodity") +         # homofilia por commodity (H5)
+    triangle +                       # fechamento triádico (H5)
+    nodecov("betweenness") +         # efeito de prestígio
+    edgecov(financiamento_lag),      # efeito de financiamento defasado
+  R = 1000  # iterações bootstrap
+)
+
+summary(modelo)
+```
+
+## Limitações e estratégias de mitigação
+
+| Limitação | Estratégia |
+|-----------|-----------|
+| Quebra na série de financiamento (2015) | Indicadores alternativos documentados (PF, bens fundiários, audiências) |
+| Viés de seleção das votações | Validação por dois especialistas externos com protocolo pré-registrado no OSF |
+| Resolução de entidades | CPF/CNPJ como chave primária; protocolo de deduplicação documentado |
+| Limitação causal | Resultados interpretados como evidência de mecanismos relacionais *compatíveis* com as hipóteses |
+
+## Referências metodológicas
+
+- @fowler_2006 — redes de co-patrocínio e eficácia legislativa
+- @briatte_2016 — comunidades de votação em parlamentos europeus
+- @kivelá_etal_2014 — redes multiplex
+- @leifeld_etal_2018 — TERGM com btergm
+- @beach_pedersen_2019 — process-tracing

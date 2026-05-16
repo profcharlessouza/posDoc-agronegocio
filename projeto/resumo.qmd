@@ -1,0 +1,37 @@
+---
+title: "Resumo do projeto"
+subtitle: "Problema de pesquisa, argumento central e vínculo com o projeto-base"
+---
+
+## Problema central
+
+Quais segmentos do agronegócio brasileiro são **estruturalmente determinantes** na formação de coalizões sociopolíticas em conjunturas críticas da democracia brasileira entre 1999 e 2022, e por quais **mecanismos de rede** essa influência se transmite às arenas decisórias?
+
+## Argumento central
+
+O projeto parte de uma premissa analítica: o agronegócio não é um ator unitário. A pergunta relevante não é *se* o setor tem influência política — isso é empiricamente inegável —, mas *como* essa influência se estrutura, quais atores são centrais na rede, e se essa estrutura se altera em resposta a eventos críticos da política nacional e internacional.
+
+A hipótese central é que a influência do setor sobre políticas públicas — comerciais, ambientais e institucionais — **depende menos de sua relevância econômica agregada do que da configuração estrutural de suas redes de articulação política**.
+
+## Vínculo com o projeto-base
+
+Este pós-doutorado se insere como componente metodológico do projeto temático FAPESP **2019/15841-7** (*Brasil como uma Variedade de Democracia de Mercado Emergente*), coordenado pela Prof.ª Dr.ª Lourdes Sola (IEA-USP). A presente proposta complementa esse desenho ao introduzir **análise estrutural de redes**, permitindo que as hipóteses sobre formação de coalizões sejam testadas com dados observacionais em escala longitudinal.
+
+O agronegócio é um dos três **grupos-pivô** identificados pelo projeto-base — ao lado do sistema financeiro e das classes médias emergentes — como setores cujo reposicionamento em conjunturas críticas tem caráter estratégico para a formação das políticas públicas.
+
+## Contribuições previstas
+
+| Dimensão | Contribuição |
+|----------|-------------|
+| **Teórica** | Operacionalização empírica do conceito de *policy coalition*: a estrutura relacional interna tem poder explicativo independente dos atributos individuais dos atores |
+| **Metodológica** | Protocolo replicável para construção de redes multiplex parlamentar-econômicas a partir de dados públicos brasileiros |
+| **Empírica** | Primeira caracterização sistemática da estrutura interna da FPA ao longo de 23 anos (52ª–57ª legislaturas) |
+
+## Referencial teórico
+
+O projeto articula quatro tradições analíticas:
+
+- **Democracias de Mercado Emergente** — @sola_whitehead_2006: tensões entre globalização e agenda democrática mediadas por coalizões sociopolíticas
+- ***Coalitional approach*** — @gourevitch_1986; @solingen_1998: explicação política das políticas públicas a partir da configuração doméstica de coalizões
+- **Variedades de capitalismo** — @hall_soskice_2001: arranjos institucionais do capitalismo de estado brasileiro e seus efeitos sobre as preferências dos atores
+- **Análise de redes parlamentares** — @fowler_2006; @briatte_2016: posição estrutural como preditor independente de comportamento legislativo

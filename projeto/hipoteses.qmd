@@ -1,0 +1,84 @@
+---
+title: "Hipóteses operacionais"
+subtitle: "Enunciados, métodos de teste e status de avanço"
+---
+
+As cinco hipóteses centrais do projeto são enunciadas a seguir. O status de cada uma é atualizado ao longo das fases de análise. Cabe observar, por autolimitação metodológica explícita, que a análise de redes observacional identifica **associações estruturais**, não causalidade definitiva; os resultados dos modelos TERGM serão interpretados como evidência de mecanismos relacionais *compatíveis* com as hipóteses — não como demonstração causal encerrada.
+
+```{r}
+#| label: tabela-hipoteses
+#| echo: false
+
+hipoteses <- data.frame(
+  Código = c("H1", "H2", "H3", "H4", "H5"),
+  Enunciado = c(
+    "A FPA não é internamente homogênea: algoritmos de detecção de comunidades identificarão subcomunidades correspondentes a segmentos distintos de commodity, com padrões de votação parcialmente divergentes.",
+    "Os atores com maior centralidade de intermediação (betweenness) não correspondem necessariamente aos líderes formais da FPA, mas a parlamentares que conectam segmentos distintos do setor.",
+    "As conjunturas críticas correspondem a mudanças mensuráveis na topologia das redes — densidade, modularidade, centralidade média.",
+    "Parlamentares com base eleitoral em municípios de commodities exportadoras apresentam padrões de votação distintos daqueles com base em produção doméstica.",
+    "Modelos TERGM indicarão que a formação de laços é explicada por homofilia de commodity e por efeitos de fechamento triádico."
+  ),
+  Método = c(
+    "Louvain/Leiden + comparação de co-votação por segmento",
+    "Centralidade de betweenness + identificação de brokers",
+    "Testes QAP entre períodos consecutivos (pacote sna)",
+    "Camada territorial (PAM) + análise de co-votação segmentada",
+    "TERGM com bootstrap paramétrico (btergm, 1.000 iterações)"
+  ),
+  Status = c(
+    "Pendente", "Pendente", "Pendente", "Pendente", "Pendente"
+    # Opções: "Pendente" | "Em teste" | "Confirmada" | "Parcial" | "Refutada"
+  )
+)
+
+# Renderiza com kableExtra
+library(knitr)
+kable(hipoteses, col.names = c("Código", "Enunciado", "Método de teste", "Status"),
+      escape = FALSE, align = c("c","l","l","c")) |>
+  kableExtra::kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed"),
+    full_width = TRUE, font_size = 14
+  ) |>
+  kableExtra::column_spec(1, bold = TRUE, width = "4em") |>
+  kableExtra::column_spec(4, bold = TRUE,
+    color = dplyr::case_when(
+      hipoteses$Status == "Confirmada" ~ "#3B6D11",
+      hipoteses$Status == "Refutada"   ~ "#A32D2D",
+      hipoteses$Status == "Em teste"   ~ "#185FA5",
+      hipoteses$Status == "Parcial"    ~ "#BA7517",
+      TRUE                             ~ "#888780"
+    )
+  )
+```
+
+## Como atualizar o status
+
+Edite o vetor `Status` no bloco de código acima. As opções são:
+
+- `"Pendente"` — hipótese ainda não testada
+- `"Em teste"` — dados coletados, análise em curso
+- `"Confirmada"` — evidências consistentes com a hipótese
+- `"Parcial"` — confirmação parcial, qualificações necessárias
+- `"Refutada"` — evidências contrárias; exige revisão teórica
+
+## Notas de avanço por hipótese
+
+::: {.callout-note title="H1 — Heterogeneidade estrutural"}
+*Atualizar aqui ao longo da Fase C.*
+:::
+
+::: {.callout-note title="H2 — Centralidade não-óbvia"}
+*Atualizar aqui ao longo da Fase C.*
+:::
+
+::: {.callout-note title="H3 — Mudança estrutural em conjunturas críticas"}
+*Atualizar aqui ao longo da Fase C.*
+:::
+
+::: {.callout-note title="H4 — Base produtiva e comportamento legislativo"}
+*Atualizar aqui ao longo da Fase C.*
+:::
+
+::: {.callout-note title="H5 — Mecanismo relacional de formação de laços"}
+*Atualizar aqui ao longo da Fase C.*
+:::
