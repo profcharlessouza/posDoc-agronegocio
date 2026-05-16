@@ -6,7 +6,7 @@ website:
   title: "Redes Políticas do Agronegócio"
   description: "Pós-Doutorado FAPESP | IEA-USP | Charles Araujo de Souza"
   favicon: assets/img/favicon.ico
-  repo-url: https://github.com/SEU_USUARIO/posDoc-agronegocio
+  repo-url: repo-url: https://github.com/profcharlessouza/posDoc-agronegocio
   repo-actions: [edit, issue]
 
   navbar:
@@ -35,7 +35,7 @@ website:
         href: grupo.qmd
     right:
       - icon: github
-        href: https://github.com/SEU_USUARIO/posDoc-agronegocio
+        href: https://github.com/profcharlessouza/posDoc-agronegocio
         aria-label: GitHub
 
   sidebar: false
@@ -68,8 +68,8 @@ format:
     footnotes-hover: true
     lang: pt-BR
 
-bibliography: references.bib
-csl: assets/abnt.csl
+#bibliography: references.bib
+#csl: assets/abnt.csl
 
 execute:
   freeze: auto
